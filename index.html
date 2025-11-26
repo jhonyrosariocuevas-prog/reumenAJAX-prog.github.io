@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Asynchronous JavaScript And XML</title>
+    <style>
+    body {
+        font-family: "Inter", Arial, sans-serif;
+        background: #eef2f7;
+        margin: 0;
+        padding: 40px 20px;
+        color: #2c2c2c;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 2.3rem;
+        color: #0d6efd;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-top: 35px;
+        padding-bottom: 5px;
+        border-bottom: 2px solid #0d6efd;
+        width: fit-content;
+    }
+ 
+    p {
+        font-size: 1.15rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    ul {
+        margin-left: 20px;
+        padding-left: 5px;
+        line-height: 1.7;
+    }
+
+    li strong {
+        color: #0d6efd;
+        font-weight: 600;
+    }
+
+    pre {
+        background: #0d1117;
+        color: #e6edf3;
+        padding: 18px;
+        border-radius: 10px;
+        overflow-x: auto;
+        margin-top: 15px;
+        border: 1px solid #30363d;
+        font-size: 1rem;
+        line-height: 1.5;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+</style>
+</head>
+<body>
+    <h1>Asynchronous JavaScript And XML</h1>
+    <p>Es una técnica que permite que una página web se comunique con un servidor sin recargar toda la página.</p>
+    <p>AJAX, cuyas siglas significan Asynchronous JavaScript And XML, es una técnica fundamental en el desarrollo web moderno que permite a las aplicaciones comunicarse con un servidor de manera asíncrona, es decir, sin necesidad de recargar por completo la página web. Antes de la introducción de AJAX, cualquier interacción que requería datos del servidor obligaba al navegador a refrescar toda la página, lo cual generaba interrupciones visibles, tiempos de espera más largos y una experiencia de usuario menos fluida. Con AJAX, todo cambia: partes específicas de la interfaz pueden actualizarse dinámicamente mientras el resto del sitio permanece intacto, creando una sensación de inmediatez y respon­sividad. Por esta razón, servicios como buscadores en tiempo real, carga infinita de contenido, notificaciones instantáneas, chats en vivo y paneles administrativos dependen fuertemente de AJAX para ofrecer interacciones rápidas y fluidas.</p>
+    <p>Más allá de su impacto visual, AJAX transformó la forma en que las aplicaciones web manejan y procesan los datos. Aunque su nombre incluye la palabra “XML”, este formato ya casi no se usa, siendo reemplazado por JSON, que es más liviano, simple y eficiente. Cuando una aplicación utiliza AJAX, el navegador envía una solicitud al servidor mediante JavaScript, usualmente usando funciones modernas como fetch() o herramientas antiguas como XMLHttpRequest. El servidor procesa la solicitud y devuelve una respuesta que puede incluir datos, mensajes, estados o instrucciones, que luego son integradas directamente en la página sin interrumpir la navegación del usuario. Esta capacidad de comunicación en segundo plano ha permitido el desarrollo de aplicaciones web avanzadas que se comportan como software de escritorio, como Gmail, Facebook, Instagram, Twitter y muchas plataformas interactivas. En esencia, AJAX es uno de los pilares que convierte a la web actual en una experiencia dinámica, rápida y eficiente.</p>
+    <h2>Uso de AJAX</h2>
+    <p>AJAX se utiliza para mejorar la experiencia del usuario en aplicaciones web, permitiendo actualizaciones dinámicas de contenido sin recargar la página completa. Algunos usos comunes incluyen:</p>
+    <ul>
+        <li>Actualización de contenido en tiempo real (por ejemplo, noticias, redes sociales).</li>
+        <li>Formularios dinámicos que validan datos sin recargar la página.</li>
+        <li>Carga de datos adicionales al desplazarse (scroll infinito).</li>
+        <li>Interacciones en aplicaciones web como chats y notificaciones.</li>
+    </ul>
+   
+    <h2>Características principales de AJAX</h2>
+    <ul>
+        <li><strong>Asincronía:</strong> Permite que las solicitudes al servidor se realicen en segundo plano, sin bloquear la interacción del usuario con la página.</li>
+        <li><strong>Intercambio de datos:</strong> Utiliza formatos como JSON o XML para enviar y recibir datos entre el cliente y el servidor.</li>
+        <li><strong>Actualización parcial:</strong> Solo las partes necesarias de la página se actualizan, mejorando la experiencia del usuario.</li>
+        <li><strong>Compatibilidad:</strong> Funciona con la mayoría de los navegadores modernos.</li>
+    </ul>
+    <h2>Ejemplo básico de AJAX con JavaScript</h2>
+    <pre>
+// Crear una nueva instancia de XMLHttpRequest
+const xhr = new XMLHttpRequest();
+// Configurar la solicitud
+xhr.open('GET', 'https://api.example.com/data', true);
+// Definir la función que se ejecutará cuando la respuesta esté lista
+xhr.onload = function() {
+    if (xhr.status === 200) {
+        // Procesar la respuesta
+        const data = JSON.parse(xhr.responseText);
+        console.log(data);
+    } else {
+        console.error('Error en la solicitud:', xhr.status);
+    }
+};
+// Enviar la solicitud
+xhr.send();
+    </pre>
+
+</body>
+</html> 
